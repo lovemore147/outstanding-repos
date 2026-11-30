@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"数智机构"数字化产品优秀案例合集</title>
+<style>
+  :root {
+    --primary: #c8102e;
+    --primary-dark: #9d0c24;
+    --primary-light: #fdf1f3;
+    --ink: #1f2329;
+    --ink-2: #4e5969;
+    --ink-3: #86909c;
+    --line: #e5e6eb;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --gold: #b8860b;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(31,35,41,.06), 0 4px 16px rgba(31,35,41,.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    -webkit-text-size-adjust: 100%; overflow-x: hidden;
+  }
+
+  /* ===== 顶部横幅 ===== */
+  .banner {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #e05264 100%);
+    color: #fff; padding: 36px 0 84px; position: relative; overflow: hidden;
+  }
+  .banner::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 320px; height: 320px;
+    border-radius: 50%; background: rgba(255,255,255,.08);
+  }
+  .banner::before {
+    content: ""; position: absolute; right: 120px; bottom: -140px; width: 260px; height: 260px;
+    border-radius: 50%; background: rgba(255,255,255,.06);
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .banner .tag {
+    display: inline-block; border: 1px solid rgba(255,255,255,.5); border-radius: 999px;
+    padding: 2px 14px; font-size: 13px; letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .banner h1 { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .banner p { margin-top: 8px; font-size: 14px; opacity: .9; }
+
+  /* ===== 统计卡 ===== */
+  .stats {
+    max-width: 1200px; margin: -52px auto 0; padding: 0 24px; position: relative; z-index: 2;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .stat {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 22px; display: flex; align-items: center; gap: 14px;
+  }
+  .stat .ico {
+    width: 46px; height: 46px; border-radius: 12px; background: var(--primary-light);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex: none;
+  }
+  .stat .num { font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+  .stat .lbl { font-size: 13px; color: var(--ink-3); }
+
+  /* ===== 筛选区 ===== */
+  .toolbar { max-width: 1200px; margin: 22px auto 0; padding: 0 24px; }
+  .panel {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 22px;
+  }
+  .search-row { display: flex; gap: 12px; align-items: center; }
+  .search-box { position: relative; flex: 1; }
+  .search-box .s-ico {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--ink-3); font-size: 16px;
+  }
+  .search-box input {
+    width: 100%; height: 44px; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 0 96px 0 40px; font-size: 14px; color: var(--ink); outline: none;
+    transition: border-color .2s, box-shadow .2s; background: #fafbfc;
+  }
+  .search-box input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(200,16,46,.08); }
+  .search-box .clear-btn {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    border: none; background: #f0f1f3; color: var(--ink-3); width: 22px; height: 22px;
+    border-radius: 50%; cursor: pointer; font-size: 12px; display: none; align-items: center; justify-content: center;
+  }
+  .search-box .clear-btn:hover { background: var(--line); color: var(--ink-2); }
+  .search-box.has-val .clear-btn { display: flex; }
+  .count-badge { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .count-badge b { color: var(--primary); font-size: 16px; }
+
+  .filter-row { display: flex; gap: 10px 12px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
+  .filter-label { font-size: 13px; color: var(--ink-3); flex: none; margin-right: 2px; }
+  .chip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink-2);
+    border-radius: 999px; padding: 5px 16px; font-size: 13px; cursor: pointer;
+    transition: all .18s; user-select: none; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+  .chip .n { opacity: .75; font-size: 12px; margin-left: 3px; }
+  .chip.active .n { opacity: 1; }
+  .reset-btn {
+    margin-left: auto; border: none; background: none; color: var(--ink-3); font-size: 13px;
+    cursor: pointer; text-decoration: underline dotted; white-space: nowrap;
+  }
+  .reset-btn:hover { color: var(--primary); }
+
+  /* ===== 案例卡片 ===== */
+  .cases { max-width: 1200px; margin: 22px auto 60px; padding: 0 24px; }
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 22px; cursor: pointer; transition: transform .2s, box-shadow .2s;
+    display: flex; flex-direction: column; border: 1px solid transparent;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(31,35,41,.12); border-color: rgba(200,16,46,.25); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .seg-tag {
+    background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 600;
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .seg-tag.other { background: #f3f4f6; color: var(--ink-2); }
+  .card-no { font-size: 12px; color: var(--ink-3); flex: none; }
+  .card h3 { font-size: 17px; margin-top: 10px; line-height: 1.45; }
+  .prods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .prod-tag {
+    font-size: 12px; color: var(--ink-2); background: #f5f6f8; border: 1px solid var(--line);
+    padding: 2px 10px; border-radius: 6px;
+  }
+  .prod-tag.hl { color: var(--primary); border-color: rgba(200,16,46,.4); background: var(--primary-light); font-weight: 600; }
+  .card-desc {
+    margin-top: 12px; font-size: 13px; color: var(--ink-2); display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1;
+  }
+  .card-desc mark, .card h3 mark { background: rgba(255, 214, 0, .45); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .card-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card-foot .achv-mini { font-size: 12px; color: var(--gold); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-foot .foot-right { display: flex; align-items: center; gap: 10px; flex: none; }
+  .card-foot .more { font-size: 13px; color: var(--primary); font-weight: 600; }
+  .demo-row {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .demo-row .demo-label { font-size: 12px; color: var(--ink-3); flex: none; }
+  .demo-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+    color: #fff; background: var(--primary); text-decoration: none;
+    padding: 3px 10px; border-radius: 6px; white-space: nowrap; word-break: break-all;
+  }
+  .demo-link:hover { background: var(--primary-dark); }
+
+  /* 不同客群专属配色（由 JS 写入 --seg-c / --seg-bg 变量） */
+  .seg-tag { background: var(--seg-bg, var(--primary-light)); color: var(--seg-c, var(--primary)); border: 1px solid color-mix(in srgb, var(--seg-c, var(--primary)) 22%, transparent); }
+  .chip.segchip { color: var(--seg-c); background: var(--seg-bg); border-color: color-mix(in srgb, var(--seg-c) 35%, transparent); }
+  .chip.segchip:hover { border-color: var(--seg-c); }
+  .chip.segchip.active { background: var(--seg-c); border-color: var(--seg-c); color: #fff; }
+
+  /* ===== 空状态 ===== */
+  .empty { text-align: center; padding: 70px 0; color: var(--ink-3); display: none; }
+  .empty .big { font-size: 44px; margin-bottom: 12px; }
+
+  /* ===== 弹窗 ===== */
+  .mask {
+    position: fixed; inset: 0; background: rgba(31,35,41,.5); z-index: 50;
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .mask.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 720px; width: 100%;
+    max-height: 84vh; overflow-y: auto; padding: 28px 30px; position: relative;
+    animation: pop .22s ease;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal .close {
+    position: absolute; right: 18px; top: 16px; border: none; background: #f0f1f3;
+    width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 15px; color: var(--ink-3);
+  }
+  .modal .close:hover { background: var(--line); color: var(--ink); }
+  .modal h2 { font-size: 20px; margin-top: 10px; padding-right: 40px; }
+  .modal .seg-tag { display: inline-block; margin-top: 4px; }
+  .modal .prods { margin-top: 12px; }
+  .modal .prods .prod-tag { font-size: 13px; }
+  .block { margin-top: 18px; }
+  .block .b-title {
+    font-size: 14px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px;
+  }
+  .block .b-title::before { content: ""; width: 4px; height: 15px; background: var(--primary); border-radius: 2px; }
+  .block .b-body { margin-top: 8px; font-size: 14px; color: var(--ink-2); white-space: pre-wrap; }
+  .block.achv .b-title { color: var(--gold); }
+  .block.achv .b-title::before { background: var(--gold); }
+
+  footer { text-align: center; color: var(--ink-3); font-size: 12px; padding: 0 24px 30px; }
+
+  /* ===== 平板 ===== */
+  @media (max-width: 900px) {
+    .wrap, .stats, .toolbar, .cases { padding-left: 16px; padding-right: 16px; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .stat { padding: 14px 12px; gap: 8px; }
+    .stat .ico { width: 38px; height: 38px; font-size: 18px; }
+    .stat .num { font-size: 21px; }
+  }
+
+  /* ===== 手机 ===== */
+  @media (max-width: 640px) {
+    .wrap, .stats, .toolbar, .cases { padding-left: 12px; padding-right: 12px; }
+    .banner { padding: 24px 0 66px; }
+    .banner .tag { font-size: 11px; padding: 2px 10px; letter-spacing: 1px; }
+    .banner h1 { font-size: 19px; line-height: 1.4; letter-spacing: 0; }
+    .banner p { font-size: 12px; }
+    .banner::after { width: 200px; height: 200px; right: -80px; top: -40px; }
+    .banner::before { display: none; }
+
+    .stats { margin-top: -44px; gap: 6px; }
+    .stat { padding: 10px 6px; flex-direction: column; gap: 2px; text-align: center; border-radius: 10px; }
+    .stat .ico { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
+    .stat .num { font-size: 19px; }
+    .stat .lbl { font-size: 11px; white-space: nowrap; }
+
+    .panel { padding: 14px 12px; border-radius: 12px; }
+    .search-row { flex-direction: column; align-items: stretch; gap: 6px; }
+    .search-box input { height: 42px; font-size: 13px; padding-left: 34px; padding-right: 34px; }
+    .search-box .s-ico { left: 12px; font-size: 14px; }
+    .count-badge { text-align: right; font-size: 12px; }
+    .filter-row { gap: 8px; margin-top: 12px; }
+    .filter-label { width: 100%; font-size: 12px; }
+    .chip { padding: 4px 12px; font-size: 12px; }
+    .chip .n { font-size: 11px; }
+    .reset-btn { margin-left: 0; font-size: 12px; }
+
+    .cases { margin-bottom: 36px; }
+    .case-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .card { padding: 16px; border-radius: 12px; min-width: 0; }
+    .card h3 { font-size: 16px; }
+    .card-desc { font-size: 13px; -webkit-line-clamp: 4; }
+    .card-foot { gap: 6px; }
+    .achv-mini { font-size: 11px; }
+    .demo-row { flex-wrap: wrap; }
+    .demo-link { white-space: normal; overflow-wrap: anywhere; }
+
+    .mask { padding: 10px; align-items: flex-end; }
+    .modal { max-height: 92vh; padding: 22px 16px; border-radius: 14px 14px 0 0; }
+    .modal h2 { font-size: 18px; }
+    .modal .close { right: 12px; top: 12px; }
+    .block .b-body { font-size: 13px; }
+    footer { font-size: 11px; padding: 0 12px 22px; }
+  }
+
+  @media (max-width: 360px) {
+    .banner h1 { font-size: 17px; }
+    .stat .lbl { font-size: 10px; }
+    .chip { padding: 4px 10px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="wrap">
+    <span class="tag">数智机构 · DIGITAL CASES</span>
+    <h1>"数智机构"数字化产品优秀案例合集</h1>
+    <p>分行机构业务数字化产品推广优秀实践 · 持续更新中</p>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat"><div class="ico">📁</div><div><div class="num" id="statCases">0</div><div class="lbl">优秀案例总数</div></div></div>
+  <div class="stat"><div class="ico">🏛️</div><div><div class="num" id="statSegs">0</div><div class="lbl">覆盖客群类别</div></div></div>
+  <div class="stat"><div class="ico">🤖</div><div><div class="num" id="statProds">0</div><div class="lbl">数字化产品数</div></div></div>
+</section>
+
+<section class="toolbar">
+  <div class="panel">
+    <div class="search-row">
+      <div class="search-box" id="searchBox">
+        <span class="s-ico">🔍</span>
+        <input id="searchInput" type="text" placeholder="模糊搜索：客户名称 / 应用产品 / 案例描述，支持多个关键词（空格分隔）">
+        <button class="clear-btn" id="clearBtn" title="清空">✕</button>
+      </div>
+      <span class="count-badge">当前展示 <b id="countNum">0</b> 个案例</span>
+    </div>
+    <div class="filter-row" id="segRow">
+      <span class="filter-label">按客群：</span>
+    </div>
+    <div class="filter-row" id="prodRow">
+      <span class="filter-label">按产品：</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">综合排序：</span>
+      <span class="chip" id="sortAchv">按成效亮点优先</span>
+      <button class="reset-btn" id="resetBtn">重置全部筛选</button>
+    </div>
+  </div>
+</section>
+
+<main class="cases">
+  <div class="case-grid" id="caseGrid"></div>
+  <div class="empty" id="emptyBox">
+    <div class="big">🗂️</div>
+    <p>未找到匹配的案例，请调整筛选条件或搜索关键词</p>
+  </div>
+</main>
+
+<div class="mask" id="mask">
+  <div class="modal" id="modal">
+    <button class="close" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>案例合集持续更新 · 数据来源：分行机构业务数字化产品推广优秀案例 · 点击卡片查看完整案例详情</footer>
+
+<script>
+/* =========================================================
+ * 案例数据（后续更新：直接在 DATA 数组中追加即可）
+ * 字段：no(序号) seg(客群) customer(客户名称) products(应用产品,顿号分隔)
+ *       story(合作历程) achv(服务成效)
+ * ========================================================= */
+const DATA = [
+  {
+    "no": 1,
+    "seg": "住建",
+    "customer": "苏州市住房公积金管理中心",
+    "products": "AI智能文本客服、AI数字人客服",
+    "story": "把握苏州公积金业务咨询量大的需求，提供AI智能文本客服和AI数字人客服，分别部署在客户微信公众号和政务大厅线下大屏渠道，助力提升服务效能。",
+    "achv": "项目上线以来，已累计服务超百万人次，助力客户极大程度节省人力成本。",
+    "demoUrl": "https://chatbot-web.paas.cmbchina.com/chatbot?appId=szgjj&device=pc"
+  },
+  {
+    "no": 2,
+    "seg": "住建",
+    "customer": "大连市住房城乡建设事务服务中心",
+    "products": "AS卫星遥感",
+    "story": "中心承担全市生活垃圾处理站监管职责，传统人工巡查覆盖面有限、问题发现滞后、环境风险预警不及时。我行以AS卫星遥感能力作为合作破冰切入点，通过卫星影像定期扫描全市垃圾处理站范围，帮助中心实现「天上下看、数据说话」的自动化监管模式。",
+    "achv": "实现全市生活垃圾处理站监管「一张图」全覆盖，监管过程全程留痕、影像可回溯，为环境执法与考核评价提供了客观依据，有效降低了人力投入与现场核查成本，提升了设施运行监管的规范化、精细化水平。",
+    "demoUrl": ""
+  },
+  {
+    "no": 3,
+    "seg": "政法",
+    "customer": "厦门市公安局湖里分局",
+    "products": "AI数字人讲师",
+    "story": "在与湖里区公安分局日常沟通中，了解到客户计划存在“反诈宣传”需求，我行及时提供AI数字人讲师服务，并基于客户自有卡通IP形象进行训练，完成系列数字人视频制作输出。",
+    "achv": "数字人讲师视频在客户官方微信公众号渠道进行展示，已获得数千次转发点赞。",
+    "demoUrl": "https://weixin.qq.com/sph/AX4cJXSt5w"
+  },
+  {
+    "no": 4,
+    "seg": "医疗",
+    "customer": "武汉协和医院",
+    "products": "AI智能文本客服",
+    "story": "总分行组建项目团队，围绕医院智慧服务建设需求，协同推进场景梳理、数据安全、政策解读、问答逻辑设计及系统搭建，成功推动AI智能文本客服上线，面向医院人员提供财务知识智能问答，并以此为契机，进一步拓展医疗数字化合作空间。",
+    "achv": "项目上线后，累计服务院内人员近2000人次。",
+    "demoUrl": ""
+  },
+  {
+    "no": 5,
+    "seg": "其他政府机构",
+    "customer": "陕西省商务厅、陕西省投资和贸易促进中心",
+    "products": "产融通系统",
+    "story": "日常拜访过程中分行敏锐察觉到客户存在“招商项目储备不足，资源获取困难”、“基础数据支撑薄弱，行业研究能力欠缺”两项核心痛点，针对性为客户上线我行产融通系统，搭建产业与金融信息桥梁，满足陕西省精准化、专业化招商的现实需求。",
+    "achv": "为全省招商人员培训我行产融通系统，实现系统在15家左右区县招商部门投入使用，助力开展精准化、专业化招商。",
+    "demoUrl": ""
+  },
+  {
+    "no": 6,
+    "seg": "财政",
+    "customer": "石家庄市财政局",
+    "products": "债融通系统",
+    "story": "河北省纳入专项债“自审自发”试点后，石家庄分行依托“债融通”系统第一时间对接审核需求，总分行与石家庄市财政局共同办公，参与全市专项债集中审核，以系统辅助和专业支持补充地方审核力量。",
+    "achv": "原需一周的集中审核压缩至一天，服务覆盖全市300余个重点项目，获市财政局高度认可，并带动客户主动联系我行寻求预审协助。",
+    "demoUrl": ""
+  },
+  {
+    "no": 7,
+    "seg": "人社",
+    "customer": "石家庄市社会保险中心",
+    "products": "AI数字人讲师、AI数字人客服",
+    "story": "我行把握石家庄社保中心对社保政策宣传、智能问答的需求，提供AI数字人系列服务，通过系列AI数字人视频，在客户官方微信公众号打造社保知识微课堂专栏和数字人智能客服服务，在石家庄市城市热线节目进行宣传报道。",
+    "achv": "社保知识微课堂专栏访问量超2万人次，数字人客服服务量超5000人次。",
+    "demoUrl": "https://mp.weixin.qq.com/mp/appmsgalbum?action=getalbum&__biz=MzkwNzM5NjA3NA==&scene=1&album_id=4463597089029111813&count=3&from=singlemessage#wechat_redirect"
+  },
+  {
+    "no": 8,
+    "seg": "公共资源",
+    "customer": "广西壮族自治区公共资源交易中心",
+    "products": "AI智能文本客服、AI数字人讲师",
+    "story": "识别客户在智能响应、政策宣传方面咨询应答效率低、宣导方式单一等痛点，我行及时提供AI智能客服与AI数字人服务，基于客户自有IP打造专属智能服务，实现政策宣讲与日常咨询的一体化升级。",
+    "achv": "项目上线一个月内，累计服务人次超500次，显著提升客户咨询响应效率与政策宣导覆盖面，获得客户高度认可，",
+    "demoUrl": ""
+  },
+  {
+    "no": 9,
+    "seg": "财政",
+    "customer": "广西壮族自治区财政厅",
+    "products": "AS遥感卫星",
+    "story": "财政厅对自治区重大项目拨付资金后，建设进度主要依赖项目单位报送和实地抽查。项目数量多、分布全域，人工核查覆盖有限，进度滞后、资金闲置难以及时发现。我们以 AS 卫星遥感作为切入点，按季度调取卫星影像，对项目地块进行图斑比对和变化检测，从影像直接判断项目是否开工、形象进度如何、是否停工闲置，并与资金拨付节点对应，形成 “影像+资金” 两条线并行的监测台账。财政厅的资金监管从 “看材料” 转向 “看现场”。",
+    "achv": "重大项目实现全区周期性影像覆盖，开工、停工、进度滞后在影像上可直接识别，核查由抽样踏勘转为全量扫描；项目单位报送负担降低，材料真实性有第三方影像佐证。",
+    "demoUrl": ""
+  },
+  {
+    "no": 10,
+    "seg": "乡镇街道",
+    "customer": "西安新城区长乐中路街道办、碑林区太乙路街道办、新城区城中村和棚户区改造事务中心",
+    "products": "AS遥感卫星",
+    "story": "城中村和棚户区改造地块分散，拆迁与安置房建设周期长；街道层面还承担市容环境、渣土堆放、违建巡查等日常职责，人工巡查覆盖有限、问题发现滞后。我们以卫星遥感作为统一能力，按季度调取影像扫描辖区：对改造地块比对拆迁进度和安置房建设进度。",
+    "achv": "改造地块的拆迁、清表、开工、在建状态按季度可连续追踪，进度不再依赖施工方报送。街道反馈 “过去靠腿跑，现在先看图”。",
+    "demoUrl": ""
+  },
+  {
+    "no": 11,
+    "seg": "住建",
+    "customer": "安徽省直住房公积金管理中心",
+    "products": "AI智能文本客服",
+    "story": "针对公积金缴存职工政策咨询需求量大的难题，总分行搭建AI智能文本客服，提供7*24小时政策答疑。同时针对业务量最大的查询、提取场景，将中心业务系统与智能客服对接，实现查询、提取公积金“边聊边办”，进一步便利咨询职工。",
+    "achv": "为职工提供了开拓了新的业务咨询、办理渠道，实现业务咨询“提质增效”。",
+    "demoUrl": ""
+  }
+];
+
+/* ---------- 派生数据 ---------- */
+// 每个案例的产品拆分为数组
+DATA.forEach(d => { d.prodList = d.products.split(/、|,/).map(s => s.trim()).filter(Boolean); });
+const segList = [...new Set(DATA.map(d => d.seg))];
+const prodList = [...new Set(DATA.flatMap(d => d.prodList))];
+
+/* ---------- 客群配色 ---------- */
+const SEG_COLORS = {
+  "住建": { c: "#2563eb", bg: "#eaf2ff" },
+  "政法": { c: "#7c3aed", bg: "#f3edff" },
+  "医疗": { c: "#0d9488", bg: "#e6f7f4" },
+  "财政": { c: "#ea580c", bg: "#fff1e8" },
+  "人社": { c: "#0891b2", bg: "#e5f7fb" },
+  "其他政府机构": { c: "#64748b", bg: "#f1f3f6" }
+};
+// 新客群自动按调色板分配颜色（不随数据顺序变化）
+const FALLBACK_COLORS = ["#db2777", "#65a30d", "#d97706", "#4f46e5", "#0e7490"];
+function segColor(seg) {
+  if (SEG_COLORS[seg]) return SEG_COLORS[seg];
+  let h = 0;
+  for (const ch of seg) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const c = FALLBACK_COLORS[h % FALLBACK_COLORS.length];
+  return { c, bg: c + "18" }; // 十六进制透明度，浅色背景
+}
+function segVars(seg) {
+  const p = segColor(seg);
+  return `--seg-c:${p.c};--seg-bg:${p.bg};`;
+}
+
+// 状态
+let state = { seg: "全部", prod: "全部", kw: "", sortAchv: false };
+
+/* ---------- 筛选控件渲染 ---------- */
+function buildChips(rowEl, labelItems, key, withCount) {
+  rowEl.querySelectorAll(".chip").forEach(c => c.remove());
+  labelItems.forEach(item => {
+    const btn = document.createElement("span");
+    btn.className = "chip";
+    let n = "";
+    if (withCount) {
+      const cnt = item === "全部" ? DATA.length
+        : key === "seg" ? DATA.filter(d => d.seg === item).length
+        : DATA.filter(d => d.prodList.includes(item)).length;
+      n = `<span class="n">${cnt}</span>`;
+    }
+    btn.innerHTML = item + n;
+    if (key === "seg" && item !== "全部") {
+      btn.classList.add("segchip");
+      btn.setAttribute("style", segVars(item));
+    }
+    if (state[key] === item) btn.classList.add("active");
+    btn.onclick = () => { state[key] = item; render(); };
+    rowEl.appendChild(btn);
+  });
+}
+
+/* ---------- 模糊搜索匹配 ---------- */
+// 将查询按空格拆为关键词，全部命中（子串匹配）才算命中；单字符时兼容逐字包含
+function matchCase(d, kw) {
+  if (!kw) return true;
+  const hay = [d.customer, d.products, d.seg, d.story, d.achv, d.demoUrl || ""].join("\n").toLowerCase();
+  const keys = kw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return keys.every(k => hay.includes(k));
+}
+
+// 高亮命中关键词
+function highlight(text, kw) {
+  const src = esc(text);
+  if (!kw) return src;
+  const keys = kw.trim().toLowerCase().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length);
+  // 收集所有关键词的命中区间
+  let covered = [];
+  keys.forEach(k => {
+    const re = new RegExp(escReg(k), "gi");
+    let m;
+    while ((m = re.exec(src)) !== null) covered.push([m.index, m.index + m[0].length]);
+  });
+  covered.sort((a,b)=>a[0]-b[0]);
+  const merged = [];
+  covered.forEach(c => {
+    if (merged.length && c[0] < merged[merged.length-1][1]) merged[merged.length-1][1] = Math.max(merged[merged.length-1][1], c[1]);
+    else merged.push(c.slice());
+  });
+  let out = "", last = 0;
+  merged.forEach(c => { out += src.slice(last, c[0]) + "<mark>" + src.slice(c[0], c[1]) + "</mark>"; last = c[1]; });
+  out += src.slice(last);
+  return out;
+}
+
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+/* ---------- 成效亮点（取成效句首要点） ---------- */
+function achvHeadline(d) {
+  const t = d.achv.replace(/^(服务成效|应用成效)[：:]/, "");
+  return t.length > 34 ? t.slice(0, 34) + "…" : t;
+}
+
+/* ---------- 渲染 ---------- */
+function render() {
+  // 筛选
+  let list = DATA.filter(d =>
+    (state.seg === "全部" || d.seg === state.seg) &&
+    (state.prod === "全部" || d.prodList.includes(state.prod)) &&
+    matchCase(d, state.kw)
+  );
+  if (state.sortAchv) list = list.slice().sort((a,b)=>b.achv.length - a.achv.length);
+
+  // 统计
+  document.getElementById("statCases").textContent = DATA.length;
+  document.getElementById("statSegs").textContent = segList.length;
+  document.getElementById("statProds").textContent = prodList.length;
+  document.getElementById("countNum").textContent = list.length;
+
+  // chips
+  buildChips(document.getElementById("segRow"), ["全部", ...segList], "seg", true);
+  buildChips(document.getElementById("prodRow"), ["全部", ...prodList], "prod", true);
+  document.getElementById("sortAchv").classList.toggle("active", state.sortAchv);
+
+  // 搜索框清空按钮
+  document.getElementById("searchBox").classList.toggle("has-val", !!state.kw);
+
+  // 卡片
+  const grid = document.getElementById("caseGrid");
+  grid.innerHTML = "";
+  list.forEach(d => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="seg-tag" style="${segVars(d.seg)}">${esc(d.seg)}</span>
+        <span class="card-no">案例 ${String(d.no).padStart(2, "0")}</span>
+      </div>
+      <h3>${highlight(d.customer, state.kw)}</h3>
+      <div class="prods">${d.prodList.map(p => `<span class="prod-tag ${state.prod === p ? "hl" : ""}">${highlight(p, state.kw)}</span>`).join("")}</div>
+      <div class="card-desc">${highlight(d.story, state.kw)}</div>
+      <div class="card-foot">
+        <span class="achv-mini">🏆 ${esc(achvHeadline(d))}</span>
+        <span class="more">查看详情 →</span>
+      </div>
+      ${d.demoUrl ? `<div class="demo-row"><span class="demo-label">演示链接</span><a class="demo-link" href="${esc(d.demoUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(d.demoUrl)}">▶ 点击查看演示</a></div>` : ""}`;
+    card.onclick = e => { if (e.target.closest("a")) return; openModal(d); };
+    grid.appendChild(card);
+  });
+
+  document.getElementById("emptyBox").style.display = list.length ? "none" : "block";
+}
+
+/* ---------- 弹窗 ---------- */
+function openModal(d) {
+  const prodHl = d.prodList.map(p => `<span class="prod-tag">${esc(p)}</span>`).join("");
+  document.getElementById("modalBody").innerHTML = `
+    <span class="seg-tag" style="${segVars(d.seg)}">${esc(d.seg)}</span>
+    <h2>${highlight(d.customer, state.kw)}</h2>
+    <div class="prods">${prodHl}</div>
+    <div class="block">
+      <div class="b-title">合作历程</div>
+      <div class="b-body">${highlight(d.story, state.kw)}</div>
+    </div>
+    <div class="block achv">
+      <div class="b-title">服务成效</div>
+      <div class="b-body">${highlight(d.achv, state.kw)}</div>
+    </div>
+    ${d.demoUrl ? `<div class="block">
+      <div class="b-title">案例演示</div>
+      <div class="b-body"><a class="demo-link" href="${esc(d.demoUrl)}" target="_blank" rel="noopener noreferrer">▶ 打开演示链接</a></div>
+    </div>` : ""}`;
+  document.getElementById("mask").classList.add("show");
+}
+document.getElementById("modalClose").onclick = () => document.getElementById("mask").classList.remove("show");
+document.getElementById("mask").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove("show"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("mask").classList.remove("show"); });
+
+/* ---------- 事件 ---------- */
+let debounceTimer = null;
+document.getElementById("searchInput").addEventListener("input", e => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => { state.kw = e.target.value; render(); }, 120);
+});
+document.getElementById("clearBtn").onclick = () => {
+  document.getElementById("searchInput").value = "";
+  state.kw = "";
+  render();
+};
+document.getElementById("sortAchv").onclick = () => { state.sortAchv = !state.sortAchv; render(); };
+document.getElementById("resetBtn").onclick = () => {
+  state = { seg: "全部", prod: "全部", kw: "", sortAchv: false };
+  document.getElementById("searchInput").value = "";
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
